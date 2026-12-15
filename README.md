@@ -6,6 +6,16 @@ it is stopped, and adds what a phone needs: notifications when an agent finishes
 the background, nudges delivered by your Hermes pet, shares and downloads, and layouts that follow a foldable as it
 folds. Built by [baeYYond](https://github.com/baeYYond) under MetaHumans.
 
+On the phone itself:
+
+- **Shortcuts:** long-press the icon for New chat and your agents; pin any of them to the home screen.
+- **Widget:** *Hermes agents* shows who is working, who needs you and who is done; tap a row to open that chat.
+- **Quick Settings tile:** *Hermes* says who needs you; one tap opens them.
+- **Notifications per agent:** each agent gets its own Replies and Needs-you settings in Android.
+- **Haptics:** sends, questions and key presses use Android's own touch feedback.
+
+Nothing is sent or approved by a shortcut, widget, tile or notification tap: they only open the chat.
+
 Download the APK from [Releases](https://github.com/baeYYond/baeyyond-hermes/releases). This repository holds the
 releases and this guide; the app's source is not published.
 
@@ -27,6 +37,8 @@ releases and this guide; the app's source is not published.
    mkdir -p ~/.termux && echo 'allow-external-apps=true' >> ~/.termux/termux.properties
    termux-reload-settings
    ```
+   Keep this line if you later restyle Termux: without it every call from the app fails with
+   *RunCommandService requires allow-external-apps property*.
 2. **Install the helper** (`byh-bridge`, attached to every release). In Termux, from the folder you downloaded it to:
    ```sh
    install -m 0755 byh-bridge "$PREFIX/bin/byh-bridge"

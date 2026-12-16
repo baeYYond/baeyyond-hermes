@@ -43,7 +43,9 @@ Every command below is typed in Termux.
      -o "$PREFIX/etc/apt/keyrings/hermes-agent.asc"
    gpg --show-keys --with-fingerprint "$PREFIX/etc/apt/keyrings/hermes-agent.asc"
    ```
-   The fingerprint must read `C572 B5FD D1A2 9CCF A9A9 12B6 840B 0848 E139 156D`. If it differs, stop.
+   The fingerprint under `pub` must read `C572 B5FD D1A2 9CCF A9A9 12B6 840B 0848 E139 156D`. If it differs, stop.
+   On a narrow screen it wraps onto a second line. Ignore the `sub` line under it (`1E14 903D …`): that is the
+   key's encryption subkey and is expected to differ.
    ```sh
    printf '%s\n' "deb [signed-by=$PREFIX/etc/apt/keyrings/hermes-agent.asc] https://hermes-assets.nousresearch.com/releases/termux/canary hermes-canary main" \
      > "$PREFIX/etc/apt/sources.list.d/hermes-agent.list"

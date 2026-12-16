@@ -6,6 +6,12 @@ it is stopped, and adds what a phone needs: notifications when an agent finishes
 the background, nudges delivered by your Hermes pet, shares and downloads, and layouts that follow a foldable as it
 folds. Built by [baeYYond](https://github.com/baeYYond) under MetaHumans.
 
+> **Independent community app, not affiliated with or endorsed by Nous Research.** Hermes Agent is a project of
+> Nous Research. For the official app, see
+> [Hermes Agent by Nous Research on Google Play](https://play.google.com/store/apps/details?id=ai.nousresearch.hermes.mobile):
+> it runs your agent on Hermes Cloud or connects to your own host (home Wi-Fi, Tailscale, HTTPS or SSH).
+> baeYYond Hermes is for running Hermes on the phone itself, in Termux.
+
 On the phone itself:
 
 - **Shortcuts:** long-press the icon for New chat and your agents; pin any of them to the home screen.

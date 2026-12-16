@@ -47,8 +47,11 @@ Every command below is typed in Termux.
    On a narrow screen it wraps onto a second line. Ignore the `sub` line under it (`1E14 903D …`): that is the
    key's encryption subkey and is expected to differ.
    ```sh
-   printf '%s\n' "deb [signed-by=$PREFIX/etc/apt/keyrings/hermes-agent.asc] https://hermes-assets.nousresearch.com/releases/termux/canary hermes-canary main" \
+   mkdir -p "$PREFIX/etc/apt/sources.list.d"
+   R=https://hermes-assets.nousresearch.com/releases/termux/canary
+   echo "deb [signed-by=$PREFIX/etc/apt/keyrings/hermes-agent.asc] $R hermes-canary main" \
      > "$PREFIX/etc/apt/sources.list.d/hermes-agent.list"
+   cat "$PREFIX/etc/apt/sources.list.d/hermes-agent.list"
    pkg update
    pkg install hermes-agent
    hermes setup

@@ -107,9 +107,16 @@ Every command below is typed in Termux.
 6. **Optional: phone layout and Shiva's nudges.** In the same folder:
    ```sh
    byh-bridge extras
+   ```
+   That installs both. To let agents send nudges, also run:
+   ```sh
    hermes plugins enable byh-nudge
    sv restart hermes-gateway
    ```
+   **Known issue (Hermes 0.23.6 canary on Termux):** on a fresh install, `hermes plugins enable` re-syncs Hermes's
+   Python environment and fails while building `watchfiles` from source (*Target triple not supported by rustup:
+   aarch64-unknown-linux-android*). Nothing is changed when it fails. The phone layout works without it; nudges
+   wait for a Hermes fix.
    The layout hides Hermes's computer-only controls (terminal pane, desktop tabs, window controls) inside the app
    only. `byh-nudge` lets agents send you short nudges; turn on your Hermes pet in Appearance for speech bubbles,
    otherwise they show as notices. Undo with `byh-bridge extras --remove`.

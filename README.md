@@ -56,11 +56,15 @@ Every command below is typed in Termux.
    pkg install hermes-agent
    hermes setup
    hermes config set webapp.enabled true
+   hermes webapp --build-only
    ```
+   The last command builds Hermes's web app once (it is not shipped prebuilt). It downloads its JavaScript
+   packages and takes several minutes; keep Termux open until it finishes.
 2. **Run Hermes as a background service**, so the app can start it and Android keeps it alive:
    ```sh
-   pkg install termux-services termux-api
+   pkg install termux-services termux-api python
    ```
+   (`python` is for the app's helper in step 5; Hermes brings its own.)
    Close Termux completely (swipe it away, or type `exit` in every session) and open it again, so the service
    manager starts. Then:
    ```sh

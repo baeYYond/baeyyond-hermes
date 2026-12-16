@@ -36,6 +36,7 @@ Every command below is typed in Termux.
 1. **Install Hermes Agent** from its signed Termux repository (full page:
    [Android / Termux](https://hermesagent.com/docs/getting-started/termux)):
    ```sh
+   pkg upgrade -y
    pkg install curl gnupg
    mkdir -p "$PREFIX/etc/apt/keyrings"
    curl -fsSL https://hermes-assets.nousresearch.com/releases/termux/canary/key.asc \
@@ -127,6 +128,8 @@ settings stay). Download the new `byh-bridge` and `byh-extras.tar.gz` too and re
 - *"Hermes did not start. Open Termux once"*: open Termux, run `sv status hermes-gateway`, then Try again. Read
   `~/.fold-kit/log/byh.log` for the helper's exit codes and `$PREFIX/var/log/sv/hermes-gateway/current` for
   Hermes's own log.
+- *gpg: Fatal: libgcrypt is too old*: a fresh Termux ships older libraries. Run `pkg upgrade -y`, then repeat
+  step 1.
 - Termux notifications saying *RunCommandService requires allow-external-apps property*: repeat step 3.
 - The app asks for the Termux permission again: repeat step 8.
 
